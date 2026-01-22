@@ -5,21 +5,15 @@ import (
 	"image/color"
 	"log"
 	"math"
-	"os"
 
 	// Custom Libs
 	"github.com/HuggoWuggo/GoGame/maps"
 	"github.com/HuggoWuggo/GoGame/player"
 	"github.com/HuggoWuggo/GoGame/raycaster"
 
-	// Font Loading
-	"golang.org/x/image/font"
-	"golang.org/x/image/font/opentype"
-
-	// Text Loading
+	// Text Ebiten
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
-	// "github.com/hajimehoshi/ebiten/v2/text"
 )
 
 const (
@@ -30,37 +24,8 @@ const (
 )
 
 var (
-	myFont   font.Face
 	player_s player.Player
 )
-
-func loadFont() font.Face {
-	// Load File
-	ttfB, err := os.ReadFile("assets/fonts/AmazDooMLeft.ttf")
-
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	// Parse Bytes
-	tt, err := opentype.Parse(ttfB)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	// Load Face
-	const dpi = 72
-	face, err := opentype.NewFace(tt, &opentype.FaceOptions{
-		Size:    40,
-		DPI:     dpi,
-		Hinting: font.HintingFull,
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	return face
-}
 
 type Game struct {
 	keys []ebiten.Key
@@ -110,8 +75,6 @@ func init() {
 		Pdx: float32(math.Cos(0)) * 5,
 		Pdy: float32(math.Sin(0)) * 5,
 	}
-	// Load Assets
-	myFont = loadFont()
 }
 
 func main() {
